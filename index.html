@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>星际矿工 - 放置类游戏</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="game-container">
+        <header class="game-header">
+            <div class="header-top">
+                <h1 class="game-title">🚀 星际矿工</h1>
+                <div class="header-actions">
+                    <button class="btn btn-small" id="saveBtn">💾 保存</button>
+                    <button class="btn btn-small" id="exportBtn">📤 导出存档</button>
+                    <button class="btn btn-small" id="performanceBtn">⚙️ 性能模式</button>
+                </div>
+            </div>
+            <div class="stats-bar">
+                <div class="stat-item">
+                    <span class="stat-icon">💎</span>
+                    <span class="stat-value" id="crystals">0</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-icon">⚡</span>
+                    <span class="stat-value" id="perSecond">0</span>/秒
+                </div>
+                <div class="stat-item">
+                    <span class="stat-icon">👆</span>
+                    <span class="stat-value" id="clickPower">1</span>/点击
+                </div>
+                <div class="stat-item daily-bonus">
+                    <span class="stat-icon">🎁</span>
+                    <span class="stat-value" id="dailyBonus">0</span> 今日奖励
+                </div>
+            </div>
+        </header>
+
+        <nav class="game-nav">
+            <button class="nav-btn active" data-panel="main">游戏</button>
+            <button class="nav-btn" data-panel="shop">商店</button>
+            <button class="nav-btn" data-panel="achievements">成就</button>
+            <button class="nav-btn" data-panel="tech">科技</button>
+            <button class="nav-btn" data-panel="tasks">任务</button>
+            <button class="nav-btn" data-panel="skins">皮肤</button>
+            <button class="nav-btn" data-panel="stats">统计</button>
+            <button class="nav-btn" data-panel="leaderboard">排行</button>
+        </nav>
+
+        <main class="game-content">
+            <div class="panel active" id="main-panel">
+                <div class="click-area" id="clickArea">
+                    <div class="planet" id="planet">
+                        <div class="planet-core"></div>
+                        <div class="crystal-shard c1"></div>
+                        <div class="crystal-shard c2"></div>
+                        <div class="crystal-shard c3"></div>
+                        <div class="crystal-shard c4"></div>
+                    </div>
+                    <div class="click-effect" id="clickEffect"></div>
+                    <div class="tap-hint">点击星球收集水晶</div>
+                </div>
+
+                <div class="side-panel">
+                    <div class="event-panel" id="eventPanel"></div>
+                    <div class="daily-reward-panel" id="dailyRewardPanel"></div>
+                </div>
+            </div>
+
+            <div class="panel" id="shop-panel">
+                <h2 class="panel-title">🛒 商店</h2>
+                <div class="sale-banner" id="saleBanner"></div>
+                <div class="shop-items" id="shopItems"></div>
+            </div>
+
+            <div class="panel" id="achievements-panel">
+                <h2 class="panel-title">🏆 成就</h2>
+                <div class="achievements-progress">
+                    <div class="progress-info">
+                        <span>成就进度</span>
+                        <span id="achievementsProgress">0/15</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="achievementsProgressBar"></div>
+                    </div>
+                </div>
+                <div class="achievements-grid" id="achievementsGrid"></div>
+            </div>
+
+            <div class="panel" id="tech-panel">
+                <h2 class="panel-title">🔬 科技树</h2>
+                <div class="tech-tree" id="techTree"></div>
+            </div>
+
+            <div class="panel" id="tasks-panel">
+                <h2 class="panel-title">📋 任务中心</h2>
+                <div class="tasks-tabs">
+                    <button class="task-tab active" data-tab="daily">每日任务</button>
+                    <button class="task-tab" data-tab="weekly">每周任务</button>
+                    <button class="task-tab" data-tab="milestone">里程碑</button>
+                </div>
+                <div class="tasks-list" id="tasksList"></div>
+            </div>
+
+            <div class="panel" id="skins-panel">
+                <h2 class="panel-title">🎨 皮肤商店</h2>
+                <div class="skins-grid" id="skinsGrid"></div>
+            </div>
+
+            <div class="panel" id="stats-panel">
+                <h2 class="panel-title">📊 统计数据</h2>
+                <div class="stats-grid" id="statsGrid"></div>
+            </div>
+
+            <div class="panel" id="leaderboard-panel">
+                <h2 class="panel-title">🏅 排行榜</h2>
+                <div class="share-section">
+                    <button class="btn btn-primary" id="shareBtn">📱 分享成绩</button>
+                </div>
+                <div class="leaderboard-list" id="leaderboardList"></div>
+            </div>
+        </main>
+
+        <footer class="game-footer">
+            <button class="btn btn-secondary" id="resetBtn">重置游戏</button>
+            <button class="btn btn-primary" id="importBtn">📥 导入存档</button>
+            <span class="game-time">游戏时长: <span id="playTime">00:00:00</span></span>
+            <span class="save-status" id="saveStatus">💾 自动保存中...</span>
+        </footer>
+    </div>
+
+    <div class="modal" id="offlineModal">
+        <div class="modal-content">
+            <h3>🌟 欢迎回来！</h3>
+            <p>你离线了 <span id="offlineTime">0</span></p>
+            <p>获得离线收益: <span id="offlineReward">0</span> 💎</p>
+            <button class="btn btn-primary" id="claimOffline">领取奖励</button>
+        </div>
+    </div>
+
+    <div class="modal" id="achievementModal">
+        <div class="modal-content">
+            <div class="achievement-icon" id="modalAchievementIcon"></div>
+            <h3 id="modalAchievementName">成就解锁！</h3>
+            <p id="modalAchievementDesc"></p>
+            <button class="btn btn-primary" id="closeAchievement">太棒了！</button>
+        </div>
+    </div>
+
+    <div class="modal" id="exportModal">
+        <div class="modal-content">
+            <h3>📤 导出存档</h3>
+            <p>复制以下存档数据，可在其他设备恢复进度：</p>
+            <textarea id="exportData" readonly></textarea>
+            <button class="btn btn-primary" id="copyExport">复制存档</button>
+            <button class="btn btn-secondary" id="closeExport">关闭</button>
+        </div>
+    </div>
+
+    <div class="modal" id="importModal">
+        <div class="modal-content">
+            <h3>📥 导入存档</h3>
+            <p>粘贴存档数据以恢复进度：</p>
+            <textarea id="importData" placeholder="粘贴存档数据..."></textarea>
+            <button class="btn btn-primary" id="doImport">导入存档</button>
+            <button class="btn btn-secondary" id="closeImport">关闭</button>
+        </div>
+    </div>
+
+    <div class="modal" id="taskRewardModal">
+        <div class="modal-content">
+            <h3>🎁 任务完成！</h3>
+            <p id="taskRewardText"></p>
+            <button class="btn btn-primary" id="claimTaskReward">领取奖励</button>
+        </div>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>
